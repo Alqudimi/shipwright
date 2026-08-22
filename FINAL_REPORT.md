@@ -143,3 +143,19 @@ The repository includes README, architecture documentation, policy example, CONT
 | `shipwright_readiness-0.3.6.tar.gz` | 159,779 bytes | `31a0088abc63b5b58f23298059df8ed656e38424be627100acb0ad816b3810a9` |
 
 وقُرئت metadata من wheel نفسه: `Name: shipwright-readiness` و`Version: 0.3.6`. القيود المتبقية هي عدم نشر الحزمة إلى PyPI وعدم توفر Docker runtime في sandbox؛ لذلك لم أدّع تنفيذ هذين المسارين.
+
+
+## v0.3.7 reproducible-build addendum
+
+أضيف reproducible-build gate إلى release workflow. يضبط workflow قيمة `SOURCE_DATE_EPOCH=0`، يبني wheel وsdist مرتين، ثم يقارن manifests مرتبة من SHA-256 قبل attestation أو upload. يظل التحقق محدودًا ببيئة البناء المضبوطة ولا يثبت تلقائيًا قابلية إعادة بناء كل dependency الخارجية.
+
+نجح Release workflow رقم `32577615811` على commit `1359beb` في جميع الخطوات: build، `Rebuild and compare artifacts`، upload، version guard، attestation، attach assets، وconsumer verification لكل artifact. كما نجحت CI وSecurity.
+
+تم تنزيل artifacts من GitHub والتحقق منها مستقلًا:
+
+| Artifact | Size | SHA-256 |
+| --- | ---: | --- |
+| `shipwright_readiness-0.3.7-py3-none-any.whl` | 14,384 bytes | `7be811628d97ef37539c201fa0fdc5375f6154a83138c747f4f04fcfb2342ec7` |
+| `shipwright_readiness-0.3.7.tar.gz` | 160,625 bytes | `ef7f6ffb8df768062cd7b9d3a03da430f701ac46a8dee109bd871a04caf5ae28` |
+
+تطابقت hashes المحلية لإعادة البناء مرتين مع hashes artifacts المنشورة. كما أكدت metadata داخل wheel القيم `Name: shipwright-readiness` و`Version: 0.3.7`.
