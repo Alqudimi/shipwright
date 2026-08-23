@@ -35,6 +35,10 @@ Reference: [actions/attest-build-provenance action.yml](https://github.com/actio
 The tag-triggered workflow derives the expected package version from `github.ref_name` and checks the built wheel and source distribution names before attestation or GitHub Release upload. This prevents a release tag from advertising one version while distributing metadata for another version.
 
 
+## Consumer installation gate
+
+Before attestation, the workflow creates a clean virtual environment, installs the built wheel, runs `shipwright --help`, and executes `shipwright gate` against the checked-out repository. This verifies the artifact as an actual user would consume it rather than only inspecting its filename or provenance.
+
 ## Reproducible build gate
 
 Release builds set `SOURCE_DATE_EPOCH=0`, build the wheel and source distribution twice, and compare sorted SHA-256 manifests. Attestation and release upload run only after both builds are byte-for-byte identical. This does not prove every dependency or environment is reproducible, but it proves the controlled package build in the release runner is deterministic for that commit.

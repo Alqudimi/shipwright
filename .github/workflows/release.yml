@@ -51,6 +51,14 @@ jobs:
           source="dist/shipwright_readiness-${expected_version}.tar.gz"
           compgen -G "$wheel_pattern" >/dev/null || { echo "wheel version does not match ${expected_version}" >&2; exit 1; }
           test -f "$source" || { echo "sdist version does not match ${expected_version}" >&2; exit 1; }
+      - name: Install and smoke-test wheel as consumer
+        run: |
+          python -m venv /tmp/shipwright-consumer
+          /tmp/shipwright-consumer/bin/python -m pip install --upgrade pip
+          /tmp/shipwright-consumer/bin/python -m pip install dist/*.whl
+          /tmp/shipwright-consumer/bin/shipwright --help
+          /tmp/shipwright-consumer/bin/shipwright gate . --format json --output /tmp/shipwright-consumer-report.json
+          test -s /tmp/shipwright-consumer-report.json
       - name: Attest release artifacts
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:

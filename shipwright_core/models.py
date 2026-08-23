@@ -11,6 +11,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
+from . import __version__
+
 
 class CheckStatus(StrEnum):
     VERIFIED = "verified"
@@ -57,7 +59,7 @@ class AuditReport:
     generated_at: str
     checks: tuple[CheckResult, ...]
     policy_name: str = "default"
-    tool_version: str = "0.1.0"
+    tool_version: str = __version__
 
     @property
     def verified_count(self) -> int:

@@ -2,6 +2,20 @@
 
 All notable changes to Shipwright are documented here.
 
+## [0.3.9] - 2026-08-23
+
+### Fixed
+
+- Align `shipwright_core.__version__` and package metadata with the release version.
+- Preserve consumer smoke testing so stale runtime version claims fail before attestation.
+
+## [0.3.8] - 2026-08-23
+
+### Added
+
+- Install the built wheel in a clean virtual environment during release.
+- Run the installed CLI help and gate command before attestation or upload.
+
 ## [0.3.7] - 2026-08-22
 
 ### Added
