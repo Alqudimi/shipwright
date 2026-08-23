@@ -159,3 +159,14 @@ The repository includes README, architecture documentation, policy example, CONT
 | `shipwright_readiness-0.3.7.tar.gz` | 160,625 bytes | `ef7f6ffb8df768062cd7b9d3a03da430f701ac46a8dee109bd871a04caf5ae28` |
 
 تطابقت hashes المحلية لإعادة البناء مرتين مع hashes artifacts المنشورة. كما أكدت metadata داخل wheel القيم `Name: shipwright-readiness` و`Version: 0.3.7`.
+
+
+## v0.3.8–v0.3.9 consumer-contract addendum
+
+أضيف consumer smoke test إلى Release workflow. ينشئ الاختبار virtual environment نظيفًا، يثبت wheel المنشور، يشغّل `shipwright --help`، ثم ينفذ `shipwright gate` ويشترط verdict جاهزًا و`tool_version` مطابقًا للإصدار.
+
+أثناء التحقق المحلي كشف الاختبار أن `AuditReport.tool_version` كان ثابتًا على `0.1.0` رغم أن package metadata أصبحت `0.3.8`. تم تشخيص السبب الجذري وتوحيد الإصدار عبر `shipwright_core.__version__`، ثم إصدار v0.3.9.
+
+نجح Release workflow رقم `32644716740` على commit `bd5f946` في جميع الخطوات: build، reproducible rebuild، version guard، consumer installation smoke test، attestation، رفع الأصول، وconsumer verification. كما نجحت CI وSecurity.
+
+تم نشر wheel وsdist باسم `0.3.9`، وتأكد smoke test من `tool_version: 0.3.9` وverdict `ready`. يبقى عدم نشر الحزمة إلى PyPI وعدم توفر Docker runtime في البيئة قيدين معروفين وموثقين.
