@@ -170,3 +170,30 @@ The repository includes README, architecture documentation, policy example, CONT
 نجح Release workflow رقم `32644716740` على commit `bd5f946` في جميع الخطوات: build، reproducible rebuild، version guard، consumer installation smoke test، attestation، رفع الأصول، وconsumer verification. كما نجحت CI وSecurity.
 
 تم نشر wheel وsdist باسم `0.3.9`، وتأكد smoke test من `tool_version: 0.3.9` وverdict `ready`. يبقى عدم نشر الحزمة إلى PyPI وعدم توفر Docker runtime في البيئة قيدين معروفين وموثقين.
+
+
+## v0.4.4 final release addendum
+
+تم إغلاق دورة hardening الأخيرة بإصدار **v0.4.4** بعد معالجة فشلين حقيقيين ومختلفين في GitHub Actions. في v0.4.2 كان تطبيع CycloneDX يكتب literal `\\n` بعد JSON، فرفضت attestation الملف برسالة `Unexpected non-whitespace character after JSON`. في v0.4.3 أصبح SBOM صالحًا ونجح `Attest SBOM` والرفع، لكن consumer verifier حاول فحص `shipwright-sbom.cdx.json` كأنه SLSA build-provenance artifact، فنتج HTTP 404. عولج ذلك في v0.4.4 بتقييد verifier إلى wheel وsdist فقط، مع إبقاء SBOM في مسار attestation الخاص به.
+
+تم نشر الإصدار من commit `6075fbd` ونجحت التشغيلات التالية:
+
+| Check | Result |
+|---|---|
+| Release workflow | Success — run [32739023944](https://github.com/Alqudimi/shipwright/actions/runs/32739023944) |
+| CI | Success — run [32739023986](https://github.com/Alqudimi/shipwright/actions/runs/32739023986) |
+| Security | Success — run [32739024000](https://github.com/Alqudimi/shipwright/actions/runs/32739024000) |
+| Reproducible build | Passed twice with `SOURCE_DATE_EPOCH=0` |
+| Version guard | Passed for `0.4.4` |
+| Consumer smoke test | Passed; installed `tool_version` is `0.4.4` and verdict is ready |
+| Build provenance | Passed for wheel and sdist; consumer verification passed |
+| SBOM attestation | Passed with deterministic CycloneDX UUID5 `serialNumber` |
+| Release assets | Published wheel, sdist, and `shipwright-sbom.cdx.json` |
+
+الروابط النهائية: [المستودع](https://github.com/Alqudimi/shipwright)، [الإصدار v0.4.4](https://github.com/Alqudimi/shipwright/releases/tag/v0.4.4)، و[سجل Release workflow](https://github.com/Alqudimi/shipwright/actions/runs/32739023944). الأصول المنشورة هي `shipwright_readiness-0.4.4-py3-none-any.whl` بحجم 14,394 bytes، و`shipwright_readiness-0.4.4.tar.gz` بحجم 163,208 bytes، و`shipwright-sbom.cdx.json` بحجم 5,078 bytes.
+
+التحقق المحلي الأخير قبل الإصدار مرّ عبر 6 اختبارات بتغطية 94.12%، Ruff، strict Mypy، بناء الحزمة، pip-audit، وzizmor offline. لا يزال القيد الموثق قائمًا: لم يتم نشر الحزمة إلى PyPI، ولا يتوفر Docker runtime في sandbox؛ لذلك لا يُدّعى تحقق هذين المسارين.
+
+## Final checkpoint status
+
+تم تثبيت حالة المشروع بعد الإصدار v0.4.4 في commit `6075fbd`. نسخة الواجهة/المشروع الحالية محفوظة عبر checkpoint إدارة المشروع بعد اكتمال هذا التحديث.
