@@ -2,6 +2,13 @@
 
 All notable changes to Shipwright are documented here.
 
+## [0.4.1] - 2026-08-24
+
+### Fixed
+
+- Pin `actions/attest-sbom` to its v4 release so the CycloneDX JSON SBOM is accepted and signed.
+- Record the v0.4.0 SBOM attestation failure as a safe release-blocking outcome rather than hiding it.
+
 ## [0.4.0] - 2026-08-24
 
 ### Added

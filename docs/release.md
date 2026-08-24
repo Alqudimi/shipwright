@@ -52,3 +52,8 @@ Reference: [SOURCE_DATE_EPOCH specification](https://reproducible-builds.org/spe
 ## Consumer verification gate
 
 After attestation and release upload, the workflow runs `gh attestation verify` for every artifact. Verification enforces the repository and the exact `.github/workflows/release.yml` signer, in addition to the default SLSA provenance predicate. This makes the release pipeline test the consumer verification path rather than only checking that an attestation was created.
+
+
+### SBOM attestation compatibility note
+
+The SBOM attestation step is pinned to `actions/attest-sbom` v4 because the v0.4.0 attempt with the older pinned action rejected the CycloneDX JSON despite successful SBOM generation. The failed attempt blocked the release before assets were attached; v0.4.1 retests the same SBOM contract with the documented compatible action version.
