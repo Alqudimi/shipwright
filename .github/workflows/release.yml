@@ -60,9 +60,24 @@ jobs:
           /tmp/shipwright-consumer/bin/shipwright gate . --format json --output /tmp/shipwright-consumer-report.json
           test -s /tmp/shipwright-consumer-report.json
       - name: Generate CycloneDX SBOM
+        env:
+          REPOSITORY: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
           python -m pip install --upgrade cyclonedx-bom
           python -m cyclonedx_py environment /tmp/shipwright-consumer/bin/python --pyproject pyproject.toml --output-reproducible --of JSON --output-file dist/shipwright-sbom.cdx.json
+          python - <<'PY'
+          import json
+          import os
+          import uuid
+          from pathlib import Path
+          path = Path("dist/shipwright-sbom.cdx.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          namespace = f"https://github.com/{os.environ['REPOSITORY']}/releases/{os.environ['RELEASE_TAG']}"
+          data["serialNumber"] = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, namespace)}"
+          path.write_text(json.dumps(data, indent=2) + "\\n", encoding="utf-8")
+          assert data.get("serialNumber", "").startswith("urn:uuid:")
+          PY
           test -s dist/shipwright-sbom.cdx.json
       - name: Attest release artifacts
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4

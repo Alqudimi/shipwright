@@ -2,6 +2,13 @@
 
 All notable changes to Shipwright are documented here.
 
+## [0.4.2] - 2026-08-24
+
+### Fixed
+
+- Add a deterministic CycloneDX `serialNumber` derived from repository and release tag before SBOM attestation.
+- Document the validator compatibility fix discovered from failed v0.4.0 and v0.4.1 release runs.
+
 ## [0.4.1] - 2026-08-24
 
 ### Fixed

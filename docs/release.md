@@ -57,3 +57,8 @@ After attestation and release upload, the workflow runs `gh attestation verify` 
 ### SBOM attestation compatibility note
 
 The SBOM attestation step is pinned to `actions/attest-sbom` v4 because the v0.4.0 attempt with the older pinned action rejected the CycloneDX JSON despite successful SBOM generation. The failed attempt blocked the release before assets were attached; v0.4.1 retests the same SBOM contract with the documented compatible action version.
+
+
+### Deterministic CycloneDX identity
+
+CycloneDX generation with reproducible output may omit a serial number. The release step adds a deterministic UUID5 derived from the repository and release tag before attestation. This satisfies the `actions/attest` CycloneDX parser while keeping the SBOM identity stable for the same release coordinates. The validator requirement was confirmed from the action's v4 source and tests.
