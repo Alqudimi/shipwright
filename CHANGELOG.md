@@ -2,6 +2,13 @@
 
 All notable changes to Shipwright are documented here.
 
+## [0.4.4] - 2026-08-24
+
+### Fixed
+
+- Verify only wheel and sdist files with the provenance verifier; SBOM attestation is a distinct predicate and must not be checked as build provenance.
+- Record the v0.4.3 404 consumer-verification failure as a release-blocking regression discovered by GitHub Actions.
+
 ## [0.4.3] - 2026-08-24
 
 ### Fixed

@@ -99,6 +99,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          for artifact in dist/*; do
+          for artifact in dist/shipwright_readiness-*; do
             gh attestation verify "$artifact" --repo "$REPOSITORY" --signer-workflow "${REPOSITORY}/.github/workflows/release.yml"
           done
