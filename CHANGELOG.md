@@ -2,6 +2,14 @@
 
 All notable changes to Shipwright are documented here.
 
+## [0.4.0] - 2026-08-24
+
+### Added
+
+- Generate a reproducible CycloneDX SBOM from the clean consumer environment.
+- Sign the SBOM with GitHub artifact attestations and attach it to the GitHub Release.
+- Align `__version__` with the 0.4.0 package metadata before release.
+
 ## [0.3.9] - 2026-08-23
 
 ### Fixed

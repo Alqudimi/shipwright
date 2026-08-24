@@ -59,10 +59,20 @@ jobs:
           /tmp/shipwright-consumer/bin/shipwright --help
           /tmp/shipwright-consumer/bin/shipwright gate . --format json --output /tmp/shipwright-consumer-report.json
           test -s /tmp/shipwright-consumer-report.json
+      - name: Generate CycloneDX SBOM
+        run: |
+          python -m pip install --upgrade cyclonedx-bom
+          python -m cyclonedx_py environment /tmp/shipwright-consumer/bin/python --pyproject pyproject.toml --output-reproducible --of JSON --output-file dist/shipwright-sbom.cdx.json
+          test -s dist/shipwright-sbom.cdx.json
       - name: Attest release artifacts
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
-          subject-path: dist/*
+          subject-path: dist/shipwright_readiness-*
+      - name: Attest SBOM
+        uses: actions/attest-sbom@10926c72720ffc3f7b666661c8e55b1344e2a365 # v2
+        with:
+          subject-path: dist/shipwright_readiness-*
+          sbom-path: dist/shipwright-sbom.cdx.json
       - name: Attach artifacts to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

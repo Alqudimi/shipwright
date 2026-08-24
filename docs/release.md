@@ -35,6 +35,10 @@ Reference: [actions/attest-build-provenance action.yml](https://github.com/actio
 The tag-triggered workflow derives the expected package version from `github.ref_name` and checks the built wheel and source distribution names before attestation or GitHub Release upload. This prevents a release tag from advertising one version while distributing metadata for another version.
 
 
+## SBOM gate
+
+The release workflow generates a reproducible [CycloneDX](https://cyclonedx.org/) SBOM from the clean virtual environment that consumed the built wheel. It attaches the JSON SBOM to the GitHub Release and signs the SBOM with `actions/attest-sbom`. The SBOM describes the observed Python environment and dependencies; it is not a vulnerability verdict by itself, so it complements `pip-audit` rather than replacing it.
+
 ## Consumer installation gate
 
 Before attestation, the workflow creates a clean virtual environment, installs the built wheel, runs `shipwright --help`, and executes `shipwright gate` against the checked-out repository. This verifies the artifact as an actual user would consume it rather than only inspecting its filename or provenance.
