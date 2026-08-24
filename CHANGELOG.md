@@ -2,6 +2,13 @@
 
 All notable changes to Shipwright are documented here.
 
+## [0.4.3] - 2026-08-24
+
+### Fixed
+
+- Write an actual trailing newline when normalizing the CycloneDX SBOM JSON.
+- Record the v0.4.2 SBOM JSON concatenation failure as a release-blocking regression discovered by GitHub Actions.
+
 ## [0.4.2] - 2026-08-24
 
 ### Fixed
