@@ -197,3 +197,23 @@ The repository includes README, architecture documentation, policy example, CONT
 ## Final checkpoint status
 
 تم تثبيت حالة المشروع بعد الإصدار v0.4.4 في commit `6075fbd`. نسخة الواجهة/المشروع الحالية محفوظة عبر checkpoint إدارة المشروع بعد اكتمال هذا التحديث.
+
+
+## Account audit and final product review — 2026-08-25
+
+أُعيد تدقيق الحساب والبيئة قبل إعلان الاكتمال. يحتوي الحساب على **115 مستودعًا**: 103 عامة، و12 خاصة، و8 forks. أكثر اللغات حضورًا هي Python (45 مستودعًا)، TypeScript (18)، HTML (15)، JavaScript (10)، وJupyter Notebook (6). هذا يجعل Shipwright إضافة منطقية لأنها تستثمر قوة Python الموجودة، لكنها تضيف محورًا أكثر نضجًا في release engineering وsoftware supply chain وmaintainer experience بدل تكرار CRUD أو مشروع AI عام.
+
+المستودع العام هو [Alqudimi/shipwright](https://github.com/Alqudimi/shipwright)، وفرعه الافتراضي `main`، ووصفه الحالي هو “Evidence-backed repository release readiness for maintainers”. أضيفت topics دقيقة وقابلة للاكتشاف: `release-engineering`, `repository-health`, `software-supply-chain`, `reproducible-builds`, `python`, `cli`, `sarif`, `open-source`, و`security-tools`. لا توجد branch protection rules حاليًا، وهي فرصة إدارة GitHub مستقبلية وليست عيبًا في مسار بناء المنتج نفسه.
+
+البحث التنافسي المحدث قارن Shipwright مع OpenSSF Scorecard، وRepository Release Readiness Checker، ومجموعة repo-audit في GitHub. النتيجة ليست إعادة اختيار الفكرة: Scorecard متخصص في security heuristics وaggregate security scores، بينما الأدوات الأصغر تثبت الطلب على read-only release checks. قيمة Shipwright الفارقة هي ربط evidence المحلي بقرار إصدار قابل للتدقيق ثم امتداده إلى artifact version integrity، reproducible builds، consumer smoke testing، signed provenance، وSBOM attestation منفصلة. تم توثيق البحث في `docs/improvement-audit.md` مع مراجع مباشرة.
+
+تمت مراجعة README وdocs وCI/security workflows والكود. أُضيف في README قسم الإصدار الحالي v0.4.4، تنزيل wheel، ومثال consumer verification. وصُححت `docs/release.md` لتصف بدقة أن provenance verifier يفحص wheel وsdist فقط، بينما CycloneDX له SBOM predicate مستقل. كما أُضيف `audit/` إلى `.gitignore` لمنع نشر مخرجات تدقيق الحساب المحلية.
+
+التحقق النهائي المحلي مرّ عبر 6 اختبارات بتغطية 94.12%، Ruff، strict Mypy، بناء wheel وsdist مرتين مع تطابق SHA-256، تثبيت wheel في clean virtual environment، consumer gate بنتيجة `ready` و`tool_version` 0.4.4، `pnpm build`، `pip-audit`، `zizmor --offline` بلا findings، وYAML parsing للـworkflows. تحذيرا build غير الحاجزين هما bundle JavaScript أكبر من 500 kB وasset `/manus-storage` يُحل وقت التشغيل؛ لا يؤثران في Python CLI أو release pipeline.
+
+## References
+
+[1]: https://github.com/ossf/scorecard "OpenSSF Scorecard repository"
+[2]: https://scorecard.dev/ "OpenSSF Scorecard official site"
+[3]: https://github.com/loganpendragonmultiverse/repository-release-readiness-checker/blob/main/README.md "Repository Release Readiness Checker README"
+[4]: https://github.com/topics/repo-audit "GitHub repo-audit topic"

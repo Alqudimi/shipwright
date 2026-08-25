@@ -1,14 +1,15 @@
 # Release and provenance
 
-Shipwright releases are created from semantic-version tags such as `v0.3.0`. The release workflow builds the sdist and wheel in GitHub Actions, uploads the artifacts, attaches them to the matching GitHub Release, and creates signed artifact attestations through GitHub's OIDC-backed attestation service.
+Shipwright releases are created from semantic-version tags such as `v0.4.4`. The current published release is [v0.4.4](https://github.com/Alqudimi/shipwright/releases/tag/v0.4.4). The release workflow builds the sdist and wheel in GitHub Actions, uploads the artifacts, attaches them to the matching GitHub Release, and creates signed artifact attestations through GitHub's OIDC-backed attestation service.
 
 The workflow grants only `contents: write`, `id-token: write`, and `attestations: write`; `contents: write` is required solely to attach the built files to the matching GitHub Release. It does not use a long-lived PyPI token. If PyPI publishing is enabled later, configure PyPI Trusted Publishing for the exact repository, workflow, and environment rather than adding an API key to GitHub Secrets.
 
 After downloading an artifact, consumers can verify provenance with GitHub CLI:
 
 ```bash
-gh attestation verify shipwright_readiness-0.3.0-py3-none-any.whl \
-  -R Alqudimi/shipwright
+gh attestation verify shipwright_readiness-0.4.4-py3-none-any.whl \
+  -R Alqudimi/shipwright \
+  --signer-workflow Alqudimi/shipwright/.github/workflows/release.yml
 ```
 
 An attestation links the artifact to the repository, commit, workflow, triggering event, and OIDC identity. It does not prove that the source or dependency graph is free of vulnerabilities; consumers must still evaluate the project and their own policy.
@@ -51,12 +52,12 @@ Reference: [SOURCE_DATE_EPOCH specification](https://reproducible-builds.org/spe
 
 ## Consumer verification gate
 
-After attestation and release upload, the workflow runs `gh attestation verify` for every artifact. Verification enforces the repository and the exact `.github/workflows/release.yml` signer, in addition to the default SLSA provenance predicate. This makes the release pipeline test the consumer verification path rather than only checking that an attestation was created.
+After attestation and release upload, the workflow runs `gh attestation verify` for the wheel and source distribution only. Verification enforces the repository and the exact `.github/workflows/release.yml` signer, in addition to the default SLSA provenance predicate. The CycloneDX file is intentionally excluded from this loop because it is verified through the distinct SBOM attestation predicate, not the build-provenance predicate.
 
 
 ### SBOM attestation compatibility note
 
-The SBOM attestation step is pinned to `actions/attest-sbom` v4 because the v0.4.0 attempt with the older pinned action rejected the CycloneDX JSON despite successful SBOM generation. The failed attempt blocked the release before assets were attached; v0.4.1 retests the same SBOM contract with the documented compatible action version.
+The SBOM attestation step is pinned to `actions/attest-sbom` v4. The v0.4.0 attempt was blocked by an incompatible action pin; v0.4.2 then exposed a missing CycloneDX identity field, and v0.4.3 exposed an invalid literal `\\n` suffix in the normalized JSON. v0.4.4 is the first release in this hardening sequence where SBOM generation, attestation, release upload, and consumer verification all passed.
 
 
 ### Deterministic CycloneDX identity

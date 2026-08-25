@@ -8,6 +8,7 @@ Shipwright is a local-first repository release-readiness auditor. It inspects th
 [![License: MIT](https://img.shields.io/badge/License-MIT-C65D38.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-1F2937.svg)](pyproject.toml)
 [![Security](https://img.shields.io/badge/security-pip--audit%20%2B%20zizmor-3D765C.svg)](.github/workflows/security.yml)
+[![Latest release](https://img.shields.io/github/v/release/Alqudimi/shipwright?display_name=tag&sort=semver)](https://github.com/Alqudimi/shipwright/releases/latest)
 
 ## Why Shipwright exists
 
@@ -26,6 +27,19 @@ It is intentionally local-first. Shipwright does not execute repository code, up
 | Open-source readiness | LICENSE/COPYING | License evidence |
 | Build metadata | `pyproject.toml`, `package.json`, `Cargo.toml`, `go.mod` | Package contract |
 | Secret hygiene | Conservative high-confidence literal scan | Blocker with file path |
+
+## Current release
+
+The latest verified release is [v0.4.4](https://github.com/Alqudimi/shipwright/releases/tag/v0.4.4). It publishes a wheel, source distribution, and CycloneDX SBOM. The wheel and sdist carry GitHub build provenance; the SBOM carries a separate SBOM attestation. See [docs/release.md](docs/release.md) for consumer verification.
+
+For an installed release artifact, download the wheel from the [release assets](https://github.com/Alqudimi/shipwright/releases/tag/v0.4.4), then run:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install shipwright_readiness-0.4.4-py3-none-any.whl
+shipwright gate /path/to/repository
+```
 
 ## Quick start
 
@@ -119,7 +133,7 @@ The test suite uses temporary fixture repositories and covers ready paths, polic
 
 ## Release provenance
 
-Version tags trigger a release workflow that builds the Python artifacts, attaches the wheel and sdist to the GitHub Release, and creates OIDC-backed provenance attestations. Consumers can download an artifact and verify it with `gh attestation verify`; see [docs/release.md](docs/release.md). This links an artifact to its source and build, but does not replace vulnerability review.
+Version tags trigger a release workflow that builds the Python artifacts, attaches the wheel, sdist, and CycloneDX SBOM to the GitHub Release, and creates OIDC-backed attestations. Consumers can verify the wheel and sdist with `gh attestation verify`; the SBOM uses its separate SBOM attestation predicate. See [docs/release.md](docs/release.md). These attestations link artifacts to their source and build, but do not replace vulnerability review.
 
 ## Security workflow
 
