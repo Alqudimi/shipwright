@@ -84,7 +84,7 @@ jobs:
         with:
           subject-path: dist/shipwright_readiness-*
       - name: Attest SBOM
-        uses: actions/attest-sbom@36590ecaf038d6630c74f2da259095627d52ac11 # v4
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4
         with:
           subject-path: dist/shipwright_readiness-*
           sbom-path: dist/shipwright-sbom.cdx.json
